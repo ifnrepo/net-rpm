@@ -6,7 +6,9 @@ class Main extends CI_Controller {
 	function __construct()
     {
         parent::__construct();
-        if ($this->session->userdata('userrpm') != true) {
+		$cookie_masuk = get_cookie('userrpm');
+        // if ($this->session->userdata('userrpm') != true) {
+		if($cookie_masuk != true){
             $url = base_url('Auth');
             redirect($url);
         }
@@ -20,12 +22,16 @@ class Main extends CI_Controller {
 
 	public function index()
 	{
+		$nikrpm = get_cookie('nikrpm');
+		if($nikrpm!==NULL){
+			$this->session->set_userdata('nik',$nikrpm);
+		}
         $header['header'] = [
 			'menu' => 'dashboard'
 		];
-		// if($this->session->userdata('periodebulan')==''){
-		// 	$this->session->set_userdata('periodebulan',date('m'));
-		// }
+		if($this->session->userdata('periodebulan')==''){
+			$this->session->set_userdata('periodebulan',date('m'));
+		}
 		if($this->session->userdata('periodetahun')==''){
 			$this->session->set_userdata('periodetahun',date('Y'));
 		}

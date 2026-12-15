@@ -72,6 +72,7 @@
           </div>
         </div>
         <div class="text-center text-secondary mt-3">
+          <?php $getauth = get_cookie('userrpm'); echo $getauth; ?>
           Belum punya Akun? <a href="./" tabindex="-1">Sign up</a>
         </div>
       </div>

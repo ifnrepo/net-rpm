@@ -7,7 +7,9 @@ class Rpm extends CI_Controller
 	function __construct()
 	{
 		parent::__construct();
-		if ($this->session->userdata('userrpm') != true) {
+		$cookie_masuk = get_cookie('userrpm');
+        // if ($this->session->userdata('userrpm') != true) {
+		if($cookie_masuk != true){
 			$url = base_url('Auth');
 			redirect($url);
 		}
@@ -21,6 +23,14 @@ class Rpm extends CI_Controller
 
 	public function index()
 	{
+		$session_rpmmesin = get_cookie('msnrpm_sess');
+		if($session_rpmmesin!==NULL){
+			$this->session->set_userdata('msnrpm',$session_rpmmesin);
+		}
+		$session_shiftrpm = get_cookie('shiftrpm_sess');
+		if($session_shiftrpm!==NULL){
+			$this->session->set_userdata('shiftrpm',$session_shiftrpm);
+		}
 		$header['header'] = [
 			'menu' => 'rpm'
 		];
@@ -164,13 +174,17 @@ class Rpm extends CI_Controller
 		$grp = isset($_POST['grp']) ? $_POST['grp'] : '';
 		$this->session->set_userdata('tglrpm', $tgl);
 		if ($msn != '') {
+			set_cookie('msnrpm_sess',$msn,28800);
 			$this->session->set_userdata('msnrpm', $msn);
 		} else {
+			delete_cookie('msnrpm_sess');
 			$this->session->unset_userdata('msnrpm');
 		}
 		if ($shift != '') {
+			set_cookie('shiftrpm_sess',$shift,28800);
 			$this->session->set_userdata('shiftrpm', $shift);
 		} else {
+			delete_cookie('shiftrpm_sess');
 			$this->session->unset_userdata('shiftrpm');
 		}
 		if ($grp != '') {
@@ -182,6 +196,7 @@ class Rpm extends CI_Controller
 	}
 	public function resetmsn()
 	{
+		delete_cookie('msnrpm_sess');
 		$this->session->unset_userdata('msnrpm');
 		$url = base_url() . 'rpm';
 		redirect($url);
