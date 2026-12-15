@@ -7,7 +7,9 @@ class Cekjala extends CI_Controller
 	function __construct()
 	{
 		parent::__construct();
-		if ($this->session->userdata('userrpm') != true) {
+		$cookie_masuk = get_cookie('userrpm');
+		// if ($this->session->userdata('userrpm') != true) {
+		if ($cookie_masuk != true) {
 			$url = base_url('Auth');
 			redirect($url);
 		}
@@ -22,6 +24,14 @@ class Cekjala extends CI_Controller
 
 	public function index()
 	{
+		$session_rpmmesin = get_cookie('msncek_sess');
+		if($session_rpmmesin!==NULL){
+			$this->session->set_userdata('msncek',$session_rpmmesin);
+		}
+		$session_shiftrpm = get_cookie('shiftcek_sess');
+		if($session_shiftrpm!==NULL){
+			$this->session->set_userdata('shiftcek',$session_shiftrpm);
+		}
 		$header['header'] = [
 			'menu' => 'cekjala'
 		];
@@ -189,19 +199,24 @@ class Cekjala extends CI_Controller
 		$tgl = tglmysql($_POST['tgl']);
 		$this->session->set_userdata('tglcek', $tgl);
 		if ($msn != '') {
+			set_cookie('msncek_sess',$msn,28800);
 			$this->session->set_userdata('msncek', $msn);
 		} else {
+			delete_cookie('msncek_sess');
 			$this->session->unset_userdata('msncek');
 		}
 		if ($shift != '') {
+			set_cookie('shiftcek_sess',$shift,28800);
 			$this->session->set_userdata('shiftcek', $shift);
 		} else {
+			delete_cookie('shiftcek_sess');
 			$this->session->unset_userdata('shiftcek');
 		}
 		echo 1;
 	}
 	public function resetmsn()
 	{
+		delete_cookie('msncek_sess');
 		$this->session->unset_userdata('msncek');
 		$url = base_url() . 'cekjala';
 		redirect($url);

@@ -69,10 +69,11 @@ class Auth extends CI_Controller {
 						'id' => $user['id'],
 						'role' => $user['rolecrm'],
 						'hakprogram' => $user['hakprogram'],
-						'getauthcrm' => true
+						// 'getauthcrm' => true
 					];
 					$this->session->set_userdata($user_data);
-
+                    // set_cookie('id',true,28800);
+                    set_cookie('getauthcrm','XXXZZ',28800);
 					$this->session->set_userdata('bl', date('m'));
 					$this->session->set_userdata('th', date('Y'));
 					if ($this->input->post('ingatsaya')) {
@@ -132,7 +133,9 @@ class Auth extends CI_Controller {
                     redirect($url);
                 }else{
                     $this->session->set_userdata('userrpm',true);
+                    set_cookie('userrpm',true,28800);
                     $this->session->set_userdata('nik',$hasilcekdata['noinduk']);
+                    set_cookie('nikrpm',$hasilcekdata['noinduk'],28800);
                     $this->session->set_userdata('periodebulan',date('m'));
                     $kata = $hasilcekdata['grup'];
                     if(str_contains($kata,'GROUP A')){
@@ -157,6 +160,14 @@ class Auth extends CI_Controller {
         }
     }
 	public function logout(){
+        delete_cookie('userrpm');
+        delete_cookie('nikrpm');
+        delete_cookie('msnrpm_sess');
+        delete_cookie('shiftrpm_sess');
+        delete_cookie('msncek_sess');
+        delete_cookie('shiftcek_sess');
+        delete_cookie('msnpot_sess');
+        delete_cookie('shiftpot_sess');
         $this->session->sess_destroy();
         $url = base_url('Auth');
         redirect($url);

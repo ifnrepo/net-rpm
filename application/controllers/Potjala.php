@@ -6,7 +6,9 @@ class Potjala extends CI_Controller {
 	function __construct()
     {
         parent::__construct();
-        if ($this->session->userdata('userrpm') != true) {
+		$cookie_masuk = get_cookie('userrpm');
+        // if ($this->session->userdata('userrpm') != true) {
+        if ($cookie_masuk != true) {
             $url = base_url('Auth');
             redirect($url);
         }
@@ -20,6 +22,14 @@ class Potjala extends CI_Controller {
 
 	public function index()
 	{
+		$session_rpmmesin = get_cookie('msnpot_sess');
+		if($session_rpmmesin!==NULL){
+			$this->session->set_userdata('msnpot',$session_rpmmesin);
+		}
+		$session_shiftpot = get_cookie('shiftpot_sess');
+		if($session_shiftpot!==NULL){
+			$this->session->set_userdata('shiftpot',$session_shiftpot);
+		}
         $header['header'] = [
 			'menu' => 'potjala'
 		];
@@ -156,18 +166,23 @@ class Potjala extends CI_Controller {
 		$tgl = tglmysql($_POST['tgl']);
 		$this->session->set_userdata('tglpot',$tgl);
 		if($msn != ''){
+			set_cookie('msnpot_sess',$msn,28800);
 			$this->session->set_userdata('msnpot',$msn);
 		}else{
+			delete_cookie('msnpot_sess');
 			$this->session->unset_userdata('msnpot');
 		}
 		if($shift != ''){
+			set_cookie('shiftpot_sess',$shift,28800);
 			$this->session->set_userdata('shiftpot',$shift);
 		}else{
+			delete_cookie('shiftpot_sess');
 			$this->session->unset_userdata('shiftpot');
 		}
 		echo 1;
 	}
 	public function resetmsn(){
+		delete_cookie('msnpot_sess');
 		$this->session->unset_userdata('msnpot');
 		$url = base_url().'potjala';
 		redirect($url);

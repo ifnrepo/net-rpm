@@ -161,6 +161,7 @@
                                             </tr>
                                         </thead>
                                         <tbody class="table-tbody">
+                                            <?php $duahari = (new DateTimeImmutable(date('Y-m-d')))->modify('-1 days')->format('Y-m-d'); ?>
                                             <?php if($data->num_rows() > 0): $jumlah=0; $no=0; ?>
                                             <?php foreach($data->result_array() as $dt): $no++; $ada = 0;  ?> 
                                             <?php foreach($input->result_array() as $inp): ?>
@@ -173,7 +174,7 @@
                                             <?php $rpmakh = $inp['nomor_lot2']!=0 ? rupiah($inp['rpm_akhir']/2,0).' X 2' : rupiah($inp['rpm_akhir'],0); ?>
                                             <?php $jumlah += $inp['rpm_akhir']-$inp['rpm_awal']; ?>
                                                 <tr class="font-11 text-nowrap">
-                                                    <?php if($this->session->userdata('tglrpm') < date('Y-m-d')){ ?>
+                                                    <?php if($this->session->userdata('tglrpm') < $duahari){ ?>
                                                         <?php if($dt['waktu']=='SISA'){ ?>
                                                             <td class="text-center text-black bg-black text-white font-kecil"><span class="text-white">SISA</span></td>
                                                         <?php }else{ ?>
@@ -200,7 +201,7 @@
                                                     <?php else: ?>
                                                         <td><?= $inp['ket'].' '.$inp['ketrpm'] ?></td>
                                                     <?php endif; ?>
-                                                    <?php if($this->session->userdata('tglrpm') < date('Y-m-d')){ ?>
+                                                    <?php if($this->session->userdata('tglrpm') < $duahari){ ?>
                                                         <td class="line-11 text-center"><span class="font-10 text-gray"><?= $dt['waktu'] ?></span></td>
                                                     <?php }else{ ?>
                                                         <td class="line-11 text-center"><a href="<?= base_url().'rpm/editrpm/'.$dt['id'].'/'.$inp['id'] ?>">Edit</a><br><span class="font-10 text-gray"><?= $dt['waktu'] ?></span></td>
@@ -209,7 +210,7 @@
                                             <?php endif; endforeach; ?>
                                             <?php if($ada==0): ?>
                                                 <tr class="font-11 text-nowrap">
-                                                    <?php if($this->session->userdata('tglrpm') < date('Y-m-d')){ ?>
+                                                    <?php if($this->session->userdata('tglrpm') < $duahari){ ?>
                                                         <?php if($dt['waktu']=='SISA'){ ?>
                                                             <td class="text-center text-black bg-black text-white font-kecil"><span class="text-white">SISA</span></td>
                                                         <?php }else{ ?>
@@ -236,7 +237,7 @@
                                                     <?php else: ?>
                                                         <td></td>
                                                     <?php endif; ?>
-                                                    <?php if($this->session->userdata('tglrpm') < date('Y-m-d')){ ?>
+                                                    <?php if($this->session->userdata('tglrpm') < $duahari){ ?>
                                                         <td class="line-11 text-center"><span class="font-10 text-gray"><?= $dt['waktu'] ?></span></td>
                                                     <?php }else{ ?>
                                                         <td class="line-11 text-center"><a href="<?= base_url().'rpm/editrpm/'.$dt['id'] ?>">Edit</a><br><span class="font-10 text-gray"><?= $dt['waktu'] ?></span></td>
